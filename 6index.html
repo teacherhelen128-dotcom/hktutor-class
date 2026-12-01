@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小四至小六專科溫習班｜小組湊班夾時間系統 (HKT)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    button {
+      cursor: pointer;
+    }
+    .hidden {
+      display: none !important;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn:hover {
+      background: #f1f5f9;
+    }
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-success {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+    .btn-dark {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+    .btn-danger-sm {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .status-bar {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #334155;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .notice-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+    .fee-highlight {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      color: #0f172a;
+      font-size: 13px;
+    }
+    .step-block {
+      margin-bottom: 18px;
+    }
+    .step-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .choice-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .choice-btn.active-grade {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .choice-btn.active-subject {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+    .choice-btn.active-volume {
+      background: #e0e7ff;
+      border-color: #4f46e5;
+      color: #3730a3;
+    }
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 14px;
+    }
+    .list-header h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #0f172a;
+    }
+    .badge-count {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .topic-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .topic-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .tag-grade {
+      background: #2563eb;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag-sub {
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag-vol {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag-fee {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .topic-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .slot-card {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .slot-card.confirmed {
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+    }
+    .slot-card.full {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+    .slot-card.blocked {
+      background: #e2e8f0;
+      opacity: 0.75;
+    }
+    .slot-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .pill-need1 { background: #fef3c7; color: #92400e; }
+    .pill-need2 { background: #dbeafe; color: #1d4ed8; }
+    .pill-ok { background: #d1fae5; color: #065f46; }
+    .pill-full { background: #fee2e2; color: #991b1b; }
+    .pill-block { background: #cbd5e1; color: #334155; }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #2563eb;
+    }
+    .progress-fill.ok { background: #10b981; }
+    .progress-fill.warn { background: #f59e0b; }
+    .slot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .admin-banner {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .admin-tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .admin-tab-btn.active {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .field input, .field select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+    .student-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      margin: 4px 6px 0 0;
+    }
+    .list-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .close-x {
+      background: none;
+      border: none;
+      font-size: 22px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 0 4px;
+    }
+    .slot-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .modal-actions button {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">班</div>
+        <div>
+          <h1 class="brand-title">小四至小六專科溫習班｜湊班系統</h1>
+          <p class="brand-sub">滿 3 人即成班（每班 3–8 人）｜所有時間均為 <strong>香港時間 (HKT)</strong></p>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button type="button" id="navStudentBtn" class="btn btn-primary">家長／學生報名</button>
+        <button type="button" id="navTeacherBtn" class="btn">老師後台</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-bar">
+      <span id="selectionSummary">目前選擇：小四 ・ 人文科 ・ 上冊</span>
+      <span>🕒 時區：<strong>香港時間 (HKT)</strong></span>
+    </div>
+
+    <!-- 學生／家長報名端 -->
+    <section id="studentSection">
+      <div class="notice-box">
+        <div>
+          <div><strong>📌 湊班規則：</strong>同一課題及同一時段儲夠 <strong>3 位同學</strong> 即自動成班，最多收 <strong>8 人</strong> 滿額即止。</div>
+          <div>可為同一課題勾選多個方便嘅香港時間時段，增加成班機會。</div>
+          <div class="fee-highlight" id="bannerFeeDetails">💰 收費詳情：每堂 HK$150 / 位（滿 3 人成班後確認繳費，包電子溫習筆記）</div>
+        </div>
+        <div>成班門檻：<strong>3–8 人</strong></div>
+      </div>
+
+      <!-- 第一步：年級 -->
+      <div class="step-block">
+        <span class="step-label">第一步：選擇年級</span>
+        <div class="btn-group" id="gradeButtons">
+          <button type="button" class="choice-btn" data-grade="P4">小四 (P4)</button>
+          <button type="button" class="choice-btn" data-grade="P5">小五 (P5)</button>
+          <button type="button" class="choice-btn" data-grade="P6">小六 (P6)</button>
+        </div>
+      </div>
+
+      <!-- 第二步：科目 -->
+      <div class="step-block">
+        <span class="step-label">第二步：選擇科目</span>
+        <div class="btn-group" id="subjectButtons"></div>
+      </div>
+
+      <!-- 第三步：冊次 -->
+      <div class="step-block">
+        <span class="step-label">第三步：選擇冊次</span>
+        <div class="btn-group" id="volumeButtons"></div>
+      </div>
+
+      <div class="list-header">
+        <h2 id="listHeading">溫習課題列表</h2>
+        <span class="badge-count" id="topicCountText">0 個課題</span>
+      </div>
+
+      <div id="topicsContainer"></div>
+    </section>
+
+    <!-- 老師管理後台 -->
+    <section id="teacherSection" class="hidden">
+      <div class="admin-banner">
+        <div>
+          <h2 style="margin:0;font-size:18px;">👩‍🏫 老師管理後台</h2>
+          <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">管理收費詳情、年級／科目／冊次課題、香港時間時段、查看名單及複製招生文案</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="exportCsvBtn" class="btn btn-success">📥 匯出 CSV</button>
+          <button type="button" id="resetDataBtn" class="btn btn-dark">重置示範資料</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-ttab="overview">📊 成班進度與名單</button>
+        <button type="button" class="admin-tab-btn" data-ttab="promo">📣 一鍵招生文案</button>
+        <button type="button" class="admin-tab-btn" data-ttab="settings">⚙️ 設定收費、課題與時段</button>
+      </div>
+
+      <div id="tPanel-overview">
+        <div class="btn-group" id="adminGradeFilters" style="margin-bottom:14px;">
+          <button type="button" class="btn btn-primary" data-af="ALL">全部年級</button>
+          <button type="button" class="btn" data-af="P4">小四</button>
+          <button type="button" class="btn" data-af="P5">小五</button>
+          <button type="button" class="btn" data-af="P6">小六</button>
+        </div>
+        <div id="adminOverviewList"></div>
+      </div>
+
+      <div id="tPanel-promo" class="hidden">
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <strong>自動生成招募文案（可貼去 WhatsApp / Facebook）：</strong>
+            <button type="button" id="copyPromoBtn" class="btn btn-primary">📋 一鍵複製文案</button>
+          </div>
+          <textarea id="promoTextarea" rows="13"></textarea>
+        </div>
+      </div>
+
+      <div id="tPanel-settings" class="hidden">
+        <!-- 收費詳情設定 -->
+        <div class="panel-card">
+          <h3 style="margin:0 0 12px;">💰 收費詳情設定</h3>
+          <div class="field">
+            <label for="feeDetailsInput">收費詳情內容（會顯示於家長報名頁及招生文案）</label>
+            <textarea id="feeDetailsInput" rows="3" placeholder="例如：每堂 HK$150 / 位（滿 3 人成班後確認繳費，包電子溫習筆記）"></textarea>
+          </div>
+          <button type="button" id="saveFeeBtn" class="btn btn-success">儲存收費詳情</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel-card">
+            <h3 style="margin:0 0 12px;">➕ 新增溫習課題</h3>
+            <div class="field">
+              <label for="newTopicGrade">年級</label>
+              <select id="newTopicGrade">
+                <option value="P4">小四 (P4)</option>
+                <option value="P5">小五 (P5)</option>
+                <option value="P6">小六 (P6)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newTopicSubject">科目</label>
+              <select id="newTopicSubject"></select>
+            </div>
+            <div class="field">
+              <label for="newTopicVolume">冊次</label>
+              <select id="newTopicVolume"></select>
+            </div>
+            <div class="field">
+              <label for="newTopicTitle">課題名稱</label>
+              <input type="text" id="newTopicTitle" placeholder="例如：香港歷史與文化變遷重點溫習" />
+            </div>
+            <div class="field">
+              <label for="newTopicMax">每班人數上限（滿 3 人成班）</label>
+              <select id="newTopicMax">
+                <option value="3">最多 3 人</option>
+                <option value="4">最多 4 人</option>
+                <option value="5">最多 5 人</option>
+                <option value="6">最多 6 人</option>
+                <option value="7">最多 7 人</option>
+                <option value="8" selected>最多 8 人</option>
+              </select>
+            </div>
+            <button type="button" id="addTopicBtn" class="btn btn-primary" style="width:100%;">新增課題</button>
+
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;">
+              <div class="step-label">現有課題清單</div>
+              <div id="manageTopicsList"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="margin:0 0 12px;">🕒 設定香港時間 (HKT) 時段</h3>
+            <div class="field">
+              <label for="newSlotLabel">新增上堂時段</label>
+              <input type="text" id="newSlotLabel" placeholder="例如：星期六 14:00 - 15:00 (HKT)" />
+            </div>
+            <button type="button" id="addSlotBtn" class="btn btn-dark" style="width:100%;">新增時段</button>
+
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;">
+              <div class="step-label">現有開放時段</div>
+              <div id="manageSlotsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 報名彈窗 -->
+  <div id="bookingModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="modalMetaTag" style="font-size:12px;font-weight:700;color:#2563eb;"></div>
+          <h3 id="modalTitleText" style="margin:4px 0 0;font-size:16px;"></h3>
+        </div>
+        <button type="button" id="closeBookingX" class="close-x">&times;</button>
+      </div>
+
+      <div id="modalFeeNote" class="fee-highlight" style="margin-top:0;margin-bottom:12px;"></div>
+
+      <div class="field">
+        <label for="studentNameInput">學生姓名／稱呼 *</label>
+        <input type="text" id="studentNameInput" placeholder="例如：陳大文" />
+      </div>
+      <div class="field">
+        <label for="parentPhoneInput">家長聯絡 WhatsApp 電話 *</label>
+        <input type="tel" id="parentPhoneInput" placeholder="例如：91234567" />
+      </div>
+      <div class="field">
+        <label>勾選方便上堂嘅香港時間時段（可多選） *</label>
+        <div id="modalSlotsBox" style="max-height:190px;overflow-y:auto;"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelBookingBtn" class="btn">取消</button>
+        <button type="button" id="confirmBookingBtn" class="btn btn-primary">確認提交報名</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 老師密碼彈窗 -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:16px;">🔐 老師後台登入</h3>
+        <button type="button" id="closeAuthX" class="close-x">&times;</button>
+      </div>
+      <p style="font-size:13px;color:#64748b;margin-top:0;">預設示範密碼：<strong>1234</strong></p>
+      <div class="field">
+        <input type="password" id="teacherPwdInput" placeholder="請輸入密碼" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelAuthBtn" class="btn">取消</button>
+        <button type="button" id="confirmAuthBtn" class="btn btn-primary">登入</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_PASSWORD = '1234';
+      const MIN_STUDENTS = 3;
+      const STORAGE_KEY = 'hk_tutor_group_system_fee_v5';
+
+      const GRADE_NAMES = { P4: '小四', P5: '小五', P6: '小六' };
+      const GRADE_SUBJECTS = {
+        P4: ['人文科', '科學科'],
+        P5: ['人文科', '科學科'],
+        P6: ['常識科']
+      };
+      const GRADE_VOLUMES = {
+        P4: ['上冊', '下冊'],
+        P5: ['上冊', '下冊'],
+        P6: ['第一冊', '第二冊', '第三冊', '第四冊', '第五冊', '第六冊']
+      };
+
+      const DEFAULT_DATA = {
+        feeDetails: '每堂 HK$150 / 位（滿 3 人成班後確認繳費，包電子溫習筆記）',
+        slots: [
+          { id: 's1', label: '星期六 10:00 - 11:00 (HKT)' },
+          { id: 's2', label: '星期六 11:30 - 12:30 (HKT)' },
+          { id: 's3', label: '星期日 14:30 - 15:30 (HKT)' },
+          { id: 's4', label: '星期三 17:00 - 18:00 (HKT)' }
+        ],
+        topics: [
+          { id: 't1', grade: 'P4', subject: '人文科', volume: '上冊', title: '單元一：社區設施與公民責任', maxStudents: 8 },
+          { id: 't2', grade: 'P4', subject: '科學科', volume: '下冊', title: '單元二：物質的三態與水循環實驗', maxStudents: 6 },
+          { id: 't3', grade: 'P5', subject: '人文科', volume: '上冊', title: '單元一：香港經濟發展與基本法基礎', maxStudents: 8 },
+          { id: 't4', grade: 'P5', subject: '科學科', volume: '下冊', title: '單元二：簡單電路與能源轉換', maxStudents: 6 },
+          { id: 't5', grade: 'P6', subject: '常識科', volume: '第一冊', title: '呈分試重點：中國歷史與當代國情', maxStudents: 8 },
+          { id: 't6', grade: 'P6', subject: '常識科', volume: '第三冊', title: '呈分試重點：地球資源、氣候變化與科技', maxStudents: 8 }
+        ],
+        bookings: [
+          { id: 'b1', topicId: 't1', slotId: 's1', studentName: '陳梓軒', phone: '91112222', createdAt: '2026-11-28 14:10' },
+          { id: 'b2', topicId: 't1', slotId: 's1', studentName: '林凱晴', phone: '93334444', createdAt: '2026-11-28 16:25' },
+          { id: 'b3', topicId: 't5', slotId: 's3', studentName: '黃俊傑', phone: '61234567', createdAt: '2026-11-27 19:00' },
+          { id: 'b4', topicId: 't5', slotId: 's3', studentName: '張雅婷', phone: '62345678', createdAt: '2026-11-28 09:15' },
+          { id: 'b5', topicId: 't5', slotId: 's3', studentName: '李浩然', phone: '63456789', createdAt: '2026-11-29 11:40' }
+        ]
+      };
+
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function loadData() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (!parsed.feeDetails) parsed.feeDetails = DEFAULT_DATA.feeDetails;
+            return parsed;
+          }
+        } catch (err) {}
+        return cloneDefault();
+      }
+
+      function saveData() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        } catch (err) {}
+      }
+
+      const state = {
+        data: loadData(),
+        grade: 'P4',
+        subject: '人文科',
+        volume: '上冊',
+        bookingTopicId: null,
+        teacherLoggedIn: false,
+        adminFilter: 'ALL'
+      };
+
+      function getConfirmedTopicAtSlot(slotId) {
+        for (let i = 0; i < state.data.topics.length; i++) {
+          const t = state.data.topics[i];
+          const count = state.data.bookings.filter(b => b.topicId === t.id && b.slotId === slotId).length;
+          if (count >= MIN_STUDENTS) return t;
+        }
+        return null;
+      }
+
+      function maskName(name) {
+        const clean = (name || '').trim();
+        return clean ? clean.charAt(0) + '同學' : '同學';
+      }
+
+      function updateSelectionSummary() {
+        document.getElementById('selectionSummary').textContent =
+          `目前選擇：${GRADE_NAMES[state.grade]} ・ ${state.subject} ・ ${state.volume}`;
+        document.getElementById('bannerFeeDetails').textContent =
+          `💰 收費詳情：${state.data.feeDetails}`;
+      }
+
+      function setMode(mode) {
+        const sSec = document.getElementById('studentSection');
+        const tSec = document.getElementById('teacherSection');
+        const navS = document.getElementById('navStudentBtn');
+        const navT = document.getElementById('navTeacherBtn');
+
+        if (mode === 'teacher') {
+          sSec.classList.add('hidden');
+          tSec.classList.remove('hidden');
+          navT.className = 'btn btn-primary';
+          navS.className = 'btn';
+          renderTeacherView();
+        } else {
+          tSec.classList.add('hidden');
+          sSec.classList.remove('hidden');
+          navS.className = 'btn btn-primary';
+          navT.className = 'btn';
+          renderStudentView();
+        }
+      }
+
+      function openAuthModal() {
+        if (state.teacherLoggedIn) {
+          setMode('teacher');
+          return;
+        }
+        const input = document.getElementById('teacherPwdInput');
+        input.value = '';
+        document.getElementById('authModal').classList.remove('hidden');
+        input.focus();
+      }
+
+      function closeAuthModal() {
+        document.getElementById('authModal').classList.add('hidden');
+      }
+
+      function submitAuth() {
+        const pwd = document.getElementById('teacherPwdInput').value;
+        if (pwd === TEACHER_PASSWORD) {
+          state.teacherLoggedIn = true;
+          closeAuthModal();
+          setMode('teacher');
+        } else {
+          alert('密碼錯誤，請再試一次。');
+        }
+      }
+
+      function selectGrade(grade) {
+        state.grade = grade;
+        const subs = GRADE_SUBJECTS[grade];
+        if (!subs.includes(state.subject)) state.subject = subs[0];
+        const vols = GRADE_VOLUMES[grade];
+        if (!vols.includes(state.volume)) state.volume = vols[0];
+        renderStudentView();
+      }
+
+      function renderStudentView() {
+        updateSelectionSummary();
+
+        document.querySelectorAll('#gradeButtons .choice-btn').forEach(btn => {
+          btn.classList.toggle('active-grade', btn.getAttribute('data-grade') === state.grade);
+        });
+
+        const subBox = document.getElementById('subjectButtons');
+        subBox.innerHTML = '';
+        GRADE_SUBJECTS[state.grade].forEach(sub => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn' + (sub === state.subject ? ' active-subject' : '');
+          btn.textContent = sub;
+          btn.addEventListener('click', function () {
+            state.subject = sub;
+            renderStudentView();
+          });
+          subBox.appendChild(btn);
+        });
+
+        const volBox = document.getElementById('volumeButtons');
+        volBox.innerHTML = '';
+        GRADE_VOLUMES[state.grade].forEach(vol => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn' + (vol === state.volume ? ' active-volume' : '');
+          btn.textContent = vol;
+          btn.addEventListener('click', function () {
+            state.volume = vol;
+            renderStudentView();
+          });
+          volBox.appendChild(btn);
+        });
+
+        const topics = state.data.topics.filter(
+          t => t.grade === state.grade && t.subject === state.subject && t.volume === state.volume
+        );
+
+        document.getElementById('listHeading').textContent =
+          `${GRADE_NAMES[state.grade]}（${state.subject}・${state.volume}）溫習課題`;
+        document.getElementById('topicCountText').textContent = `${topics.length} 個課題`;
+
+        const container = document.getElementById('topicsContainer');
+        container.innerHTML = '';
+
+        if (topics.length === 0) {
+          container.innerHTML = `<div class="panel-card" style="text-align:center;color:#64748b;">此年級、科目及冊次暫時未有課題。</div>`;
+          return;
+        }
+
+        topics.forEach(topic => {
+          const card = document.createElement('div');
+          card.className = 'topic-card';
+
+          const top = document.createElement('div');
+          top.className = 'topic-top';
+
+          const left = document.createElement('div');
+          left.innerHTML = `
+            <div class="tags">
+              <span class="tag-grade">${GRADE_NAMES[topic.grade]}</span>
+              <span class="tag-sub">${topic.subject}</span>
+              <span class="tag-vol">${topic.volume}</span>
+              <span class="tag-fee">💰 ${state.data.feeDetails}</span>
+              <span style="font-size:12px;color:#64748b;">每班 3–${topic.maxStudents} 人</span>
+            </div>
+            <h3 class="topic-title">${topic.title}</h3>
+          `;
+
+          const bookBtn = document.createElement('button');
+          bookBtn.type = 'button';
+          bookBtn.className = 'btn btn-primary';
+          bookBtn.textContent = '+ 登記報名／夾時間';
+          bookBtn.addEventListener('click', function () {
+            openBookingModal(topic.id);
+          });
+
+          top.appendChild(left);
+          top.appendChild(bookBtn);
+          card.appendChild(top);
+
+          const grid = document.createElement('div');
+          grid.className = 'slots-grid';
+
+          state.data.slots.forEach(slot => {
+            const list = state.data.bookings.filter(b => b.topicId === topic.id && b.slotId === slot.id);
+            const count = list.length;
+            const max = topic.maxStudents;
+            const confirmedOther = getConfirmedTopicAtSlot(slot.id);
+            const isBlocked = confirmedOther && confirmedOther.id !== topic.id;
+
+            let cardClass = 'slot-card';
+            let pillClass = 'pill-need2';
+            let pillText = `差 ${Math.max(0, MIN_STUDENTS - count)} 人即成班 (${count}/${max}人)`;
+            let fillClass = 'progress-fill';
+
+            if (isBlocked) {
+              cardClass += ' blocked';
+              pillClass = 'pill-block';
+              pillText = '⛔ 老師該時段已開班';
+            } else if (count >= max) {
+              cardClass += ' full';
+              pillClass = 'pill-full';
+              pillText = `🈵 已滿額 (${count}/${max}人)`;
+            } else if (count >= MIN_STUDENTS) {
+              cardClass += ' confirmed';
+              pillClass = 'pill-ok';
+              pillText = `🎉 已成班（尚餘 ${max - count} 位）`;
+              fillClass += ' ok';
+            } else if (MIN_STUDENTS - count === 1) {
+              pillClass = 'pill-need1';
+              pillText = `🔥 差 1 人即成班 (${count}/${max}人)`;
+              fillClass += ' warn';
+            }
+
+            const pct = Math.min(100, Math.round((count / max) * 100));
+            const namesText = list.length ? list.map(b => maskName(b.studentName)).join('、') : '暫無';
+
+            const sCard = document.createElement('div');
+            sCard.className = cardClass;
+            sCard.innerHTML = `
+              <div class="slot-head">
+                <span>🕒 ${slot.label}</span>
+                <span class="status-pill ${pillClass}">${pillText}</span>
+              </div>
+              <div class="progress-track">
+                <div class="${fillClass}" style="width:${pct}%"></div>
+              </div>
+              <div class="slot-meta">
+                <span>已報：${namesText}</span>
+                <span>滿3人成班</span>
+              </div>
+            `;
+            grid.appendChild(sCard);
+          });
+
+          card.appendChild(grid);
+          container.appendChild(card);
+        });
+      }
+
+      function openBookingModal(topicId) {
+        const topic = state.data.topics.find(t => t.id === topicId);
+        if (!topic) return;
+        state.bookingTopicId = topicId;
+
+        document.getElementById('modalMetaTag').textContent =
+          `${GRADE_NAMES[topic.grade]} · ${topic.subject} · ${topic.volume}`;
+        document.getElementById('modalTitleText').textContent = topic.title;
+        document.getElementById('modalFeeNote').textContent = `💰 收費詳情：${state.data.feeDetails}`;
+        document.getElementById('studentNameInput').value = '';
+        document.getElementById('parentPhoneInput').value = '';
+
+        const box = document.getElementById('modalSlotsBox');
+        box.innerHTML = '';
+
+        state.data.slots.forEach(slot => {
+          const count = state.data.bookings.filter(b => b.topicId === topic.id && b.slotId === slot.id).length;
+          const confirmedOther = getConfirmedTopicAtSlot(slot.id);
+          const disabled = (confirmedOther && confirmedOther.id !== topic.id) || count >= topic.maxStudents;
+
+          let info = '';
+          if (confirmedOther && confirmedOther.id !== topic.id) info = '（老師該時段已開班）';
+          else if (count >= topic.maxStudents) info = '（已滿額）';
+          else if (count >= MIN_STUDENTS) info = `（已成班，尚餘 ${topic.maxStudents - count} 位）`;
+          else info = `（已有 ${count} 人，差 ${MIN_STUDENTS - count} 人成班）`;
+
+          const label = document.createElement('label');
+          label.className = 'slot-check-item';
+          if (disabled) label.style.opacity = '0.55';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.value = slot.id;
+          cb.disabled = disabled;
+          cb.className = 'booking-slot-cb';
+
+          const span = document.createElement('span');
+          span.textContent = `${slot.label} ${info}`;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+          box.appendChild(label);
+        });
+
+        document.getElementById('bookingModal').classList.remove('hidden');
+      }
+
+      function closeBookingModal() {
+        state.bookingTopicId = null;
+        document.getElementById('bookingModal').classList.add('hidden');
+      }
+
+      function confirmBooking() {
+        const name = document.getElementById('studentNameInput').value.trim();
+        const phone = document.getElementById('parentPhoneInput').value.trim();
+        const checked = Array.from(document.querySelectorAll('.booking-slot-cb:checked'));
+
+        if (!name) {
+          alert('請輸入學生姓名／稱呼。');
+          return;
+        }
+        if (!phone) {
+          alert('請輸入家長聯絡 WhatsApp 電話。');
+          return;
+        }
+        if (checked.length === 0) {
+          alert('請至少勾選一個時段。');
+          return;
+        }
+
+        const nowStr = new Date().toLocaleString('zh-HK', { hour12: false });
+        checked.forEach(cb => {
+          state.data.bookings.push({
+            id: 'b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            topicId: state.bookingTopicId,
+            slotId: cb.value,
+            studentName: name,
+            phone: phone,
+            createdAt: nowStr
+          });
+        });
+
+        saveData();
+        closeBookingModal();
+        renderStudentView();
+        alert(`✅ 已為「${name}」登記 ${checked.length} 個時段！`);
+      }
+
+      function renderTeacherView() {
+        renderAdminOverview();
+        renderPromoText();
+        renderSettings();
+      }
+
+      function renderAdminOverview() {
+        const listEl = document.getElementById('adminOverviewList');
+        listEl.innerHTML = '';
+
+        const topics = state.adminFilter === 'ALL'
+          ? state.data.topics
+          : state.data.topics.filter(t => t.grade === state.adminFilter);
+
+        topics.forEach(topic => {
+          const card = document.createElement('div');
+          card.className = 'panel-card';
+          card.innerHTML = `
+            <div class="tags" style="margin-bottom:10px;">
+              <span class="tag-grade">${GRADE_NAMES[topic.grade]}</span>
+              <span class="tag-sub">${topic.subject}</span>
+              <span class="tag-vol">${topic.volume}</span>
+              <strong style="font-size:15px;">${topic.title}</strong>
+            </div>
+          `;
+
+          state.data.slots.forEach(slot => {
+            const bookings = state.data.bookings.filter(b => b.topicId === topic.id && b.slotId === slot.id);
+            const row = document.createElement('div');
+            row.style.borderTop = '1px solid #f1f5f9';
+            row.style.paddingTop = '8px';
+            row.style.marginTop = '8px';
+
+            const statusBadge = bookings.length >= MIN_STUDENTS
+              ? `<span class="status-pill pill-ok">🎉 已成班 (${bookings.length}/${topic.maxStudents}人)</span>`
+              : `<span class="status-pill pill-need2">湊班中 (${bookings.length}/${topic.maxStudents}人)</span>`;
+
+            const head = document.createElement('div');
+            head.style.display = 'flex';
+            head.style.gap = '8px';
+            head.style.alignItems = 'center';
+            head.innerHTML = `<strong style="font-size:13px;">${slot.label}</strong> ${statusBadge}`;
+            row.appendChild(head);
+
+            const chipsWrap = document.createElement('div');
+            if (bookings.length === 0) {
+              chipsWrap.innerHTML = `<span style="font-size:12px;color:#94a3b8;">暫無報名</span>`;
+            } else {
+              bookings.forEach(b => {
+                const chip = document.createElement('span');
+                chip.className = 'student-chip';
+                const digits = b.phone.replace(/\D/g, '');
+                chip.innerHTML = `
+                  <strong>${b.studentName}</strong>
+                  <a href="https://wa.me/852${digits}" target="_blank" style="color:#059669;text-decoration:none;">📱 ${b.phone}</a>
+                `;
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.textContent = '×';
+                delBtn.style.border = 'none';
+                delBtn.style.background = 'none';
+                delBtn.style.color = '#dc2626';
+                delBtn.style.fontWeight = '700';
+                delBtn.addEventListener('click', function () {
+                  if (!confirm('確定刪除此報名？')) return;
+                  state.data.bookings = state.data.bookings.filter(item => item.id !== b.id);
+                  saveData();
+                  renderTeacherView();
+                });
+                chip.appendChild(delBtn);
+                chipsWrap.appendChild(chip);
+              });
+            }
+
+            row.appendChild(chipsWrap);
+            card.appendChild(row);
+          });
+
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderPromoText() {
+        const lines = [
+          '📚【小四至小六專科溫習班｜最新湊班進度】',
+          `💰 收費詳情：${state.data.feeDetails}`,
+          '滿 3 人即成班（每班 3–8 人），香港時間 (HKT)：',
+          ''
+        ];
+        let found = false;
+
+        state.data.topics.forEach(topic => {
+          state.data.slots.forEach(slot => {
+            const count = state.data.bookings.filter(b => b.topicId === topic.id && b.slotId === slot.id).length;
+            if (count > 0 && count < topic.maxStudents) {
+              found = true;
+              if (count < MIN_STUDENTS) {
+                lines.push(`🔥【${GRADE_NAMES[topic.grade]}${topic.subject}・${topic.volume}】${topic.title}`);
+                lines.push(`⏰ ${slot.label}｜已有 ${count} 人，差 ${MIN_STUDENTS - count} 人即成班！`);
+                lines.push('');
+              } else {
+                lines.push(`🎉【${GRADE_NAMES[topic.grade]}${topic.subject}・${topic.volume}｜已成班】${topic.title}`);
+                lines.push(`⏰ ${slot.label}｜尚餘 ${topic.maxStudents - count} 個名額`);
+                lines.push('');
+              }
+            }
+          });
+        });
+
+        if (!found) lines.push('（目前暫無進行中湊班時段，歡迎開團！）');
+        document.getElementById('promoTextarea').value = lines.join('\n');
+      }
+
+      function syncNewTopicSelects() {
+        const g = document.getElementById('newTopicGrade').value;
+        const subSel = document.getElementById('newTopicSubject');
+        const volSel = document.getElementById('newTopicVolume');
+
+        subSel.innerHTML = GRADE_SUBJECTS[g].map(s => `<option value="${s}">${s}</option>`).join('');
+        volSel.innerHTML = GRADE_VOLUMES[g].map(v => `<option value="${v}">${v}</option>`).join('');
+      }
+
+      function renderSettings() {
+        document.getElementById('feeDetailsInput').value = state.data.feeDetails;
+        syncNewTopicSelects();
+
+        const tList = document.getElementById('manageTopicsList');
+        tList.innerHTML = '';
+        state.data.topics.forEach(t => {
+          const row = document.createElement('div');
+          row.className = 'list-item-row';
+          row.innerHTML = `<span><strong>[${GRADE_NAMES[t.grade]}·${t.subject}·${t.volume}]</strong> ${t.title} (${t.maxStudents}人)</span>`;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn-danger-sm';
+          del.textContent = '刪除';
+          del.addEventListener('click', function () {
+            if (!confirm('確定刪除此課題及相關報名？')) return;
+            state.data.topics = state.data.topics.filter(item => item.id !== t.id);
+            state.data.bookings = state.data.bookings.filter(item => item.topicId !== t.id);
+            saveData();
+            renderTeacherView();
+          });
+          row.appendChild(del);
+          tList.appendChild(row);
+        });
+
+        const sList = document.getElementById('manageSlotsList');
+        sList.innerHTML = '';
+        state.data.slots.forEach(s => {
+          const row = document.createElement('div');
+          row.className = 'list-item-row';
+          row.innerHTML = `<span>${s.label}</span>`;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn-danger-sm';
+          del.textContent = '刪除';
+          del.addEventListener('click', function () {
+            if (!confirm('確定刪除此時段及相關報名？')) return;
+            state.data.slots = state.data.slots.filter(item => item.id !== s.id);
+            state.data.bookings = state.data.bookings.filter(item => item.slotId !== s.id);
+            saveData();
+            renderTeacherView();
+          });
+          row.appendChild(del);
+          sList.appendChild(row);
+        });
+      }
+
+      function exportCsv() {
+        let csv = '\uFEFF年級,科目,冊次,課題,收費詳情,時段(HKT),學生姓名,家長WhatsApp,報名時間\n';
+        state.data.bookings.forEach(b => {
+          const t = state.data.topics.find(item => item.id === b.topicId);
+          const s = state.data.slots.find(item => item.id === b.slotId);
+          if (t && s) {
+            csv += `"${GRADE_NAMES[t.grade]}","${t.subject}","${t.volume}","${t.title}","${state.data.feeDetails}","${s.label}","${b.studentName}","${b.phone}","${b.createdAt}"\n`;
+          }
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '湊班名單.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('navStudentBtn').addEventListener('click', () => setMode('student'));
+      document.getElementById('navTeacherBtn').addEventListener('click', openAuthModal);
+
+      document.querySelectorAll('#gradeButtons .choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectGrade(btn.getAttribute('data-grade')));
+      });
+
+      document.getElementById('closeBookingX').addEventListener('click', closeBookingModal);
+      document.getElementById('cancelBookingBtn').addEventListener('click', closeBookingModal);
+      document.getElementById('confirmBookingBtn').addEventListener('click', confirmBooking);
+
+      document.getElementById('closeAuthX').addEventListener('click', closeAuthModal);
+      document.getElementById('cancelAuthBtn').addEventListener('click', closeAuthModal);
+      document.getElementById('confirmAuthBtn').addEventListener('click', submitAuth);
+      document.getElementById('teacherPwdInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') submitAuth();
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-ttab');
+          document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          ['overview', 'promo', 'settings'].forEach(p => {
+            document.getElementById('tPanel-' + p).classList.toggle('hidden', p !== tab);
+          });
+          if (tab === 'promo') renderPromoText();
+          if (tab === 'settings') renderSettings();
+        });
+      });
+
+      document.querySelectorAll('#adminGradeFilters button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.adminFilter = btn.getAttribute('data-af');
+          document.querySelectorAll('#adminGradeFilters button').forEach(b => {
+            b.className = b === btn ? 'btn btn-primary' : 'btn';
+          });
+          renderAdminOverview();
+        });
+      });
+
+      document.getElementById('saveFeeBtn').addEventListener('click', () => {
+        const val = document.getElementById('feeDetailsInput').value.trim();
+        if (!val) {
+          alert('請輸入收費詳情。');
+          return;
+        }
+        state.data.feeDetails = val;
+        saveData();
+        updateSelectionSummary();
+        renderPromoText();
+        alert('✅ 已更新收費詳情！');
+      });
+
+      document.getElementById('newTopicGrade').addEventListener('change', syncNewTopicSelects);
+
+      document.getElementById('addTopicBtn').addEventListener('click', () => {
+        const grade = document.getElementById('newTopicGrade').value;
+        const subject = document.getElementById('newTopicSubject').value;
+        const volume = document.getElementById('newTopicVolume').value;
+        const title = document.getElementById('newTopicTitle').value.trim();
+        const maxStudents = parseInt(document.getElementById('newTopicMax').value, 10);
+        if (!title) {
+          alert('請輸入課題名稱。');
+          return;
+        }
+        state.data.topics.push({
+          id: 't_' + Date.now(),
+          grade,
+          subject,
+          volume,
+          title,
+          maxStudents
+        });
+        document.getElementById('newTopicTitle').value = '';
+        saveData();
+        renderTeacherView();
+        alert('✅ 已新增課題！');
+      });
+
+      document.getElementById('addSlotBtn').addEventListener('click', () => {
+        const label = document.getElementById('newSlotLabel').value.trim();
+        if (!label) {
+          alert('請輸入香港時間時段。');
+          return;
+        }
+        state.data.slots.push({ id: 's_' + Date.now(), label });
+        document.getElementById('newSlotLabel').value = '';
+        saveData();
+        renderTeacherView();
+        alert('✅ 已新增時段！');
+      });
+
+      document.getElementById('copyPromoBtn').addEventListener('click', () => {
+        const ta = document.getElementById('promoTextarea');
+        ta.select();
+        document.execCommand('copy');
+        alert('✅ 已複製招生文案！');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+      document.getElementById('resetDataBtn').addEventListener('click', () => {
+        if (!confirm('確定重置為初始示範資料？')) return;
+        state.data = cloneDefault();
+        saveData();
+        renderStudentView();
+        renderTeacherView();
+        alert('✅ 已重置示範資料！');
+      });
+
+      renderStudentView();
+    })();
+  </script>
+</body>
+</html>

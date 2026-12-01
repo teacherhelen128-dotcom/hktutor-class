@@ -491,7 +491,7 @@
       </div>
       <div class="nav-btns">
         <button type="button" id="navStudentBtn" class="btn btn-primary">家長／學生報名</button>
-        <button id="adminBtn" style="display: none;" onclick="...">老師後台</button>
+        <button type="button" id="adminBtn" class="btn" style="display: none;">老師後台</button>
       </div>
     </div>
   </header>
@@ -801,25 +801,24 @@
       }
 
       function setMode(mode) {
-        const sSec = document.getElementById('studentSection');
-        const tSec = document.getElementById('teacherSection');
-        const navS = document.getElementById('navStudentBtn');
-        const navT = document.getElementById('navTeacherBtn');
+  const sSec = document.getElementById('studentSection');
+  const tSec = document.getElementById('teacherSection');
+  const navS = document.getElementById('navStudentBtn');
+  const navT = document.getElementById('adminBtn');
 
-        if (mode === 'teacher') {
-          sSec.classList.add('hidden');
-          tSec.classList.remove('hidden');
-          navT.className = 'btn btn-primary';
-          navS.className = 'btn';
-          renderTeacherView();
-        } else {
-          tSec.classList.add('hidden');
-          sSec.classList.remove('hidden');
-          navS.className = 'btn btn-primary';
-          navT.className = 'btn';
-          renderStudentView();
-        }
-      }
+  if (mode === 'teacher') {
+    if (sSec) sSec.classList.add('hidden');
+    if (tSec) tSec.classList.remove('hidden');
+    if (navT) navT.className = 'btn btn-primary';
+    if (navS) navS.className = 'btn';
+    renderTeacherView();
+  } else {
+    if (tSec) tSec.classList.add('hidden');
+    if (sSec) sSec.classList.remove('hidden');
+    if (navS) navS.className = 'btn btn-primary';
+    if (navT) navT.className = 'btn';
+  }
+}
 
       function openAuthModal() {
         if (state.teacherLoggedIn) {
@@ -1381,19 +1380,11 @@
         renderTeacherView();
         alert('✅ 已重置示範資料！');
       });
-.addEventListener('click', exportCsv);
-    document.getElementById('resetDataBtn').addEventListener('click', () => {
-      if (!confirm('確定重置為初始示範資料？')) return;
-      state.data = cloneDefault();
-      saveData();
-      renderStudentView();
-      renderTeacherView();
-      alert('✅ 已重置示範資料！');
     // 檢查網址是否帶有 ?teacher=1 並驗證密碼
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('teacher') === '1') {
       const pwd = prompt('請輸入老師管理密碼：');
-      if (pwd === '你的自訂密碼') { // 改成你自己的密碼
+      if (pwd === '0128') { // 改成你自己的密碼
         const adminBtn = document.getElementById('adminBtn');
         if (adminBtn) adminBtn.style.display = 'inline-block';
       } else if (pwd !== null) {
@@ -1404,8 +1395,5 @@
     renderStudentView();
   })();
 </script>
-      renderStudentView();
-    })();
-  </script>
 </body>
 </html>

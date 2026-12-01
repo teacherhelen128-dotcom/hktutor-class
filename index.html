@@ -1273,8 +1273,8 @@
       }
 
       document.getElementById('navStudentBtn').addEventListener('click', () => setMode('student'));
-      document.getElementById('navTeacherBtn').addEventListener('click', openAuthModal);
-
+     const adminBtn = document.getElementById('adminBtn');
+if (adminBtn) adminBtn.addEventListener('click', openAuthModal);
       document.querySelectorAll('#gradeButtons .choice-btn').forEach(btn => {
         btn.addEventListener('click', () => selectGrade(btn.getAttribute('data-grade')));
       });
